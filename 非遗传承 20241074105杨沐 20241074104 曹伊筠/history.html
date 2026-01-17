@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>历史渊源 - 中国国粹・刺绣</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* 历史渊源页面特有样式 */
+        .history-section {
+            padding: 120px 0 80px;
+            background-color: #f5f0e6;
+        }
+
+        .history-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .history-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: #D4AF37;
+        }
+
+        /* 时间轴样式 */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #D4AF37;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: white;
+            border: 4px solid #8C1C13;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid #f5f0e6;
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent #f5f0e6;
+        }
+
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid #f5f0e6;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent #f5f0e6 transparent transparent;
+        }
+
+        .right::after {
+            left: -16px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: #f5f0e6;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-content {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #8C1C13;
+        }
+
+        .timeline-period {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #D4AF37;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .timeline-content p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .timeline-image-wrapper {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .timeline-image {
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .timeline-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .timeline-item:hover .timeline-details {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* 关键事件区域 */
+        .key-events {
+            padding: 80px 0;
+            background-color: #f9f6f0;
+        }
+
+        .key-events h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .key-events h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #D4AF37;
+        }
+
+        .events-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .event-item {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            width: calc(33.333% - 20px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-image-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f0e6;
+        }
+
+        .event-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .event-item:hover .event-image {
+            transform: scale(1.05);
+        }
+
+        .event-content {
+            padding: 20px;
+        }
+
+        .event-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .event-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 文化价值区域 */
+        .cultural-value {
+            padding: 80px 0;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .cultural-value h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .cultural-value h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #D4AF37;
+        }
+
+        .cultural-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cultural-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #8C1C13;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 4px solid #D4AF37;
+            text-align: left;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .event-card {
+                width: calc(50% - 15px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item::after {
+                left: 15px;
+            }
+
+            .left::after,
+            .right::after {
+                left: 15px;
+            }
+
+            .left::before,
+            .right::before {
+                left: 60px;
+                border: medium solid #f5f0e6;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent #f5f0e6 transparent transparent;
+            }
+
+            .right {
+                left: 0%;
+            }
+
+            .event-card {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .history-section h2,
+            .key-events h2,
+            .cultural-value h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .history-section {
+                padding: 100px 0 60px;
+            }
+
+            .key-events,
+            .cultural-value {
+                padding: 60px 0;
+            }
+
+            .timeline-content h3 {
+                font-size: 1.3rem;
+            }
+
+            .timeline-period {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">刺绣文化</a>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="history.html" class="active">历史渊源</a>
+                <a href="types.html">刺绣种类</a>
+                <a href="works.html">经典作品</a>
+                <a href="techniques.html">技艺传承</a>
+                <a href="contact.html">互动联系</a>
+            </nav>
+            <div class="mobile-menu-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 历史渊源标题 -->
+    <section class="history-section">
+        <div class="container">
+            <h2>刺绣历史渊源</h2>
+
+            <!-- 时间轴展示 -->
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h4>商周时期（起源）</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/商周时代.jpg" alt="商周刺绣" class="timeline-image">
+                        </div>
+                        <p>刺绣起源于商周时期，最早的刺绣实物出土于河南安阳殷墟妇好墓，距今已有3000多年的历史。</p>
+                        <p>当时的刺绣工艺简单，主要用于服饰装饰，图案以几何纹样为主。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h4>战国时期（发展）</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/战国时代.jpg" alt="战国刺绣" class="timeline-image">
+                        </div>
+                        <p>战国时期，刺绣工艺得到了进一步发展，出现了多种针法，图案也更加丰富，以龙凤、云纹等吉祥纹样为主。</p>
+                        <p>1982年湖北江陵马山一号楚墓出土的战国绣品，是中国现存最早的刺绣实物之一。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h4>隋唐时期（繁荣）</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/隋唐时代.jpg" alt="唐代刺绣" class="timeline-image">
+                        </div>
+                        <p>隋唐时期，刺绣工艺达到了一个新的高度，无论是针法还是图案都更加成熟和丰富。</p>
+                        <p>唐代的刺绣除了用于服饰外，还开始用于宗教艺术品，如佛像、经幡等，出现了著名的"绣像"艺术。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h4>宋元时期（创新）</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/宋元时代.jpg" alt="宋代刺绣" class="timeline-image">
+                        </div>
+                        <p>宋元时期，刺绣工艺有了重大创新，出现了"画绣"，即将绘画艺术与刺绣工艺相结合，使刺绣作品具有更高的艺术价值。</p>
+                        <p>宋代还出现了专门的刺绣作坊和刺绣艺人，刺绣开始从宫廷走向民间。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h4>明清时期（鼎盛）</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/明清时代.jpg" alt="明代刺绣" class="timeline-image">
+                        </div>
+                        <p>明清时期，刺绣工艺达到了鼎盛时期，出现了苏绣、湘绣、粤绣、蜀绣四大名绣，形成了各具特色的地方刺绣流派。</p>
+                        <p>这一时期的刺绣作品题材广泛，针法精湛，色彩鲜艳，成为中国传统工艺的瑰宝。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h4>近现代（传承与创新）</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/近现代.jpg" alt="现代刺绣" class="timeline-image">
+                        </div>
+                        <p>近现代以来，刺绣工艺在传承传统的基础上不断创新，出现了乱针绣等新的针法和技艺。</p>
+                        <p>今天，刺绣不仅是一种传统工艺，还是一种文化符号，被广泛应用于服装、家居、艺术收藏等领域。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关键事件/人物 -->
+    <section class="events-section">
+        <div class="container">
+            <h3>关键事件与人物</h3>
+            <div class="events-container">
+                <div class="event-item">
+                    <div class="event-image-container">
+                        <img src="images/丝绸之路.jpg" alt="丝绸之路" class="event-image">
+                    </div>
+                    <div class="event-content">
+                        <h4>丝绸之路与刺绣传播</h4>
+                        <p>丝绸之路的开通，促进了东西方文化的交流，也推动了刺绣工艺的传播和发展。中国的丝绸和刺绣通过丝绸之路传到西方，受到了西方人的喜爱和赞赏。</p>
+                        <p>同时，西方的刺绣技术和图案也传入中国，丰富了中国刺绣的表现形式。</p>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-image-container">
+                        <img src="images/刺绣珍宝.jpg" alt="马王堆汉墓" class="event-image">
+                    </div>
+                    <div class="event-content">
+                        <h4>马王堆汉墓出土的刺绣珍品</h4>
+                        <p>1972年，长沙马王堆汉墓出土了大量精美的刺绣文物，包括"乘云绣"、"信期绣"等，这些文物保存完好，工艺精湛，为研究汉代刺绣提供了重要的实物资料。</p>
+                        <p>这些刺绣作品针法多样，图案精美，色彩鲜艳，展现了汉代刺绣的高超技艺。</p>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-image-container">
+                        <img src="images/刺绣大师.jpg" alt="罗绣娥" class="event-image">
+                    </div>
+                    <div class="event-content">
+                        <h4>刺绣大师沈寿</h4>
+                        <p>沈寿（1874-1921），近代刺绣艺术家，江苏苏州人。他在传统刺绣的基础上，吸收了西方绘画的明暗透视原理，创造了"乱针绣"，大大提高了刺绣的艺术表现力。</p>
+                        <p>他的作品曾在巴拿马万国博览会上获得金奖，为中国刺绣赢得了国际声誉。他还创办了刺绣学校，培养了大批刺绣人才。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文化价值阐述 -->
+    <section class="cultural-value">
+        <div class="container">
+            <h2>刺绣的文化价值</h2>
+            <div class="cultural-content">
+                <p>中国刺绣不仅是一种传统工艺，还是中华文化的重要载体，具有深厚的文化内涵和艺术价值。</p>
+
+                <div class="quote">
+                    "绣绘成文，其工巧如神。" —— 《周礼·考工记》
+                </div>
+
+                <p>刺绣与诗词、书画等艺术形式相互融合、相互影响。许多刺绣作品以诗词意境为题材，或以书画作品为蓝本，将文学、绘画的美感通过针线表现出来，形成了独特的艺术风格。</p>
+
+                <p>刺绣还反映了不同时期的社会生活、审美观念和文化传统，是研究中国古代社会历史、文化艺术的重要实物资料。通过刺绣，我们可以了解古人的生活方式、思想情感和价值观念。</p>
+
+                <p>如今，刺绣已成为中国文化的重要象征之一，被列入非物质文化遗产名录，得到了广泛的保护和传承。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部区域 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>中国刺绣文化网</h3>
+                    <p>传承千年工艺，弘扬中华文化</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">首页</a>
+                    <a href="history.html">历史渊源</a>
+                    <a href="types.html">刺绣种类</a>
+                    <a href="works.html">经典作品</a>
+                    <a href="techniques.html">技艺传承</a>
+                    <a href="contact.html">互动联系</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 中国刺绣文化网 版权所有</p>
+                    <p>备案号：京ICP备12345678号</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

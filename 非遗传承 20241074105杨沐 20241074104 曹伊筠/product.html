@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品下单 - 熠遗生辉</title>
+    <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+    <!-- 导航栏（和主页面完全一致） -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">熠遗生辉</a>
+            <nav class="nav-links">
+                <a href="index.html">非遗宇宙</a>
+                <a href="techniques.html">非遗科普</a>
+                 <a href="works.html" class="active">非遗商店</a>
+                <a href="contact.html">互动联系</a>
+            </nav>
+            <div class="mobile-menu-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 商品详情区 -->
+    <section class="product-section">
+        <div class="container">
+            <div class="product-container">
+                <!-- 商品图片 -->
+                <div class="product-image">
+                    <img id="productImg" src="images/%E7%BB%B4%E5%90%BE%E5%B0%94%E6%97%8F.jpg" alt="商品图片">
+                </div>
+
+                <!-- 商品信息 -->
+                <div class="product-info">
+                    <h2 id="productTitle">LUMI·非遗系列手办 - 小艾力娅</h2>
+                    <div class="product-meta">
+                        <span id="productType">维吾尔族</span>
+                        <span id="productCate">手办玩具</span>
+                    </div>
+                    <div class="product-price">¥<span id="productPrice">199</span>.00</div>
+                    <div class="product-desc" id="productDesc">
+                        手鼓一响就起舞的维吾尔族女孩小艾力娅，让快乐随鼓声传递。
+                    </div>
+
+                    <!-- 规格选择 -->
+                    <div class="spec-group">
+                        <label>选择规格</label>
+                        <div class="spec-options">
+                            <div class="spec-option active" data-spec="standard">标准版</div>
+                            <div class="spec-option" data-spec="deluxe">豪华版（含礼盒）</div>
+                        </div>
+                    </div>
+
+                    <!-- 数量选择 -->
+                    <div class="quantity-group">
+                        <label>购买数量</label>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                    </div>
+
+                    <!-- 立即购买按钮 -->
+                    <button class="buy-btn">立即购买</button>
+
+                    <!-- 下单表单 -->
+                    <div class="order-form">
+                        <h3>填写收货信息</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="username">收货人姓名</label>
+                                <input type="text" id="username" class="form-control" placeholder="请输入姓名" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">联系电话</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="请输入手机号" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">收货地址</label>
+                            <input type="text" id="address" class="form-control" placeholder="请输入详细收货地址" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="note">备注信息（选填）</label>
+                            <textarea id="note" class="form-control" rows="3" placeholder="如有特殊要求，请在此备注"></textarea>
+                        </div>
+                        <button class="submit-order-btn">提交订单</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部（和主页面完全一致） -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>熠遗生辉</h3>
+                    <p>集科普、童趣于一体的非遗网站</p>
+                    <p>这是一个让孩子"先喜欢，再理解"的非遗世界。</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index111.html">非遗宇宙</a>
+                    <a href="techniques.html">非遗科普</a>
+                    <a href="works.html">非遗商店</a>
+                    <a href="contact.html">互动联系</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 2025熠遗生辉 版权所有</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端导航交互（和主页面统一）
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                mobileMenuBtn.classList.toggle('active');
+            });
+
+            // 点击菜单外关闭
+            document.addEventListener('click', function(e) {
+                if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.classList.remove('active');
+                }
+            });
+
+            // 规格选择交互
+            const specOptions = document.querySelectorAll('.spec-option');
+            specOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    specOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    // 切换规格时更新价格（示例）
+                    if (this.dataset.spec === 'deluxe') {
+                        document.getElementById('productPrice').textContent = '299';
+                    } else {
+                        document.getElementById('productPrice').textContent = '199';
+                    }
+                });
+            });
+
+            // 提交订单交互
+            const submitBtn = document.querySelector('.submit-order-btn');
+            submitBtn.addEventListener('click', function() {
+                const username = document.getElementById('username').value;
+                const phone = document.getElementById('phone').value;
+                const address = document.getElementById('address').value;
+                
+                if (!username || !phone || !address) {
+                    alert('请填写完整的收货信息！');
+                    return;
+                }
+                
+                alert(`订单提交成功！\n收货人：${username}\n联系电话：${phone}\n收货地址：${address}\n我们将尽快为您发货～`);
+                // 清空表单
+                document.getElementById('username').value = '';
+                document.getElementById('phone').value = '';
+                document.getElementById('address').value = '';
+                document.getElementById('note').value = '';
+            });
+
+            // 根据URL参数加载对应商品信息
+            function loadProductInfo() {
+                // 商品数据字典（可根据需要扩展）
+                const productData = {
+                    // 维吾尔族商品
+                    'weiwuer-1': {
+                        title: 'LUMI·非遗系列手办 - 小艾力娅',
+                        type: '维吾尔族',
+                        cate: '手办玩具',
+                        price: 199,
+                        desc: '手鼓一响就起舞的维吾尔族女孩小艾力娅，让快乐随鼓声传递。',
+                        img: 'images/%E7%BB%B4%E5%90%BE%E5%B0%94%E6%97%8F.jpg'
+                    },
+                    'weiwuer-2': {
+                        title: '金绣集 - 维吾尔族花帽定制',
+                        type: '维吾尔族',
+                        cate: '非遗工艺品',
+                        price: 399,
+                        desc: '在这片离海最远的土地上，头顶花帽上细碎串连的珍珠，总是格外地耀眼迷人。',
+                        img: 'images/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251224144626_1088_153.jpg'
+                    },
+                    'weiwuer-3': {
+                        title: '金绣集 - 羊毛毡手作',
+                        type: '维吾尔族',
+                        cate: '非遗工艺品',
+                        price: 259,
+                        desc: '指尖揉捻的天然羊毛，在慢时光里凝成软乎乎的肌理，每一件羊毛毡手作，都藏着手工的温度与治愈。',
+                        img: 'images/%E7%BE%8A%E6%AF%9B%E6%AF%A1.jpg'
+                    },
+                    // 白族商品
+                    'bai-1': {
+                        title: 'LUMI·非遗系列手办 - 小阿白',
+                        type: '白族',
+                        cate: '手办玩具',
+                        price: 199,
+                        desc: '捧着蓝白扎染花布的白族小阿白，把湖山之美绣进日常里。',
+                        img: 'images/%E7%99%BD%E6%97%8F.jpg'
+                    },
+                    'bai-2': {
+                        title: '青白艺术 - 白族非遗扎染工艺品',
+                        type: '白族',
+                        cate: '非遗工艺品',
+                        price: 299,
+                        desc: '蓝白二色在织物上自然晕染，晕出云卷云舒的朦胧，染出洱海波光的清透。',
+                        img: 'images/%E6%89%8E%E6%9F%93.jpg'
+                    },
+                    'bai-3': {
+                        title: '青白艺术 - 白族非遗刺绣工艺品',
+                        type: '白族',
+                        cate: '非遗工艺品',
+                        price: 359,
+                        desc: '每一件刺绣都带着指尖的温度，将祈福的心意与对美好生活的向往，绣进衣物、饰品与摆件之中，成为可触摸、可传承的民族美学。',
+                        img: 'images/%E5%88%BA%E7%BB%A3.jpg'
+                    },
+                    // 傣族商品
+                    'dai-1': {
+                        title: 'LUMI·非遗系列手办 - 小阿水',
+                        type: '傣族',
+                        cate: '手办玩具',
+                        price: 199,
+                        desc: '泼水节里派送欢乐的傣族小阿水，每滴水花都载着真诚祝福。',
+                        img: 'images/%E5%82%A3%E6%97%8F.jpg'
+                    },
+                    'dai-2': {
+                        title: '傣锦水韵 - 傣族非遗茶褐连衣裙',
+                        type: '傣族',
+                        cate: '非遗工艺品',
+                        price: 599,
+                        desc: '非遗傣锦系列涵盖云白针织衫、茶褐连衣裙等服饰，并延展至织品配饰领域，纹样沿衣袂自然流淌。',
+                        img: 'images/%E5%82%A3%E6%97%8F%20%E8%BF%9E%E8%A1%A3%E8%A3%99.jpg'
+                    },
+                    'dai-3': {
+                        title: '傣锦水韵 - 傣纸手缝本（手账本）',
+                        type: '傣族',
+                        cate: '非遗工艺品',
+                        price: 89,
+                        desc: '傣纸手缝本，是藏着傣族风物的温柔载体。精选天然构树皮古法制成的傣纸，纸质温润带肌理，触感质朴却坚韧，每一页都沉淀着草木的天然气息。',
+                        img: 'images/%E6%89%8B%E8%B4%A6%E6%9C%AC.jpg'
+                    },
+                    // 侗族商品
+                    'dong-1': {
+                        title: 'LUMI·非遗系列手办 - 小阿侗',
+                        type: '侗族',
+                        cate: '手办玩具',
+                        price: 199,
+                        desc: '风雨桥边听风唱歌的侗族小阿侗，把山野的温柔藏进裙摆里。',
+                        img: 'images/%E4%BE%97%E6%97%8F.jpg'
+                    },
+                    'dong-2': {
+                        title: '侗锦禾韵 - 侗族非遗花带相机背带',
+                        type: '侗族',
+                        cate: '非遗工艺品',
+                        price: 299,
+                        desc: '蓝靛染就的温润色泽与鲜活彩线交织，既延续了侗族花带“定情信物”的祈福寓意，又以适配相机的实用尺寸重构传统。',
+                        img: 'images/%E8%8A%B1%E5%B8%A6.jpg'
+                    },
+                    'dong-3': {
+                        title: '侗锦禾韵 - 非遗草编定制',
+                        type: '侗族',
+                        cate: '非遗工艺品',
+                        price: 159,
+                        desc: '每一件草编都凝聚着侗家人对自然的敬畏，将农耕文明的质朴与手工创造的温度融为一体，让山野的清新质感点缀生活角落。',
+                        img: 'images/%E8%8D%89%E7%BC%96.png'
+                    },
+                    // 赫哲族商品
+                    'hezhe-1': {
+                        title: 'LUMI·非遗系列手办 - 阿鱼儿',
+                        type: '赫哲族',
+                        cate: '手办玩具',
+                        price: 199,
+                        desc: '手穿轻暖鱼皮衣的赫哲族阿鱼儿，带着江水的气息守护时光。',
+                        img: 'images/%E8%B5%AB%E5%93%B2%E6%97%8F.jpg'
+                    },
+                    'hezhe-2': {
+                        title: '渔光造物 - 《渔光》鱼皮雕刻夜灯',
+                        type: '赫哲族',
+                        cate: '非遗工艺品',
+                        price: 499,
+                        desc: '当灯光缓缓亮起，暖光透过鱼皮的自然纹理与雕刻镂空处，晕出柔和朦胧的光晕，仿佛将月光与篝火搬进室内。',
+                        img: 'images/%E6%B8%94%E5%85%89%E7%81%AF.jpg'
+                    },
+                    'hezhe-3': {
+                        title: '渔光造物 - 鱼皮手提包',
+                        type: '赫哲族',
+                        cate: '非遗工艺品',
+                        price: 699,
+                        desc: '将赫哲族匠心与现代美学相融的鱼皮手提包，是可随身携带的民族文化符号。',
+                        img: 'images/%E9%B1%BC%E7%9A%AE%E5%8C%85.jpg'
+                    }
+                };
+
+                // 获取URL中的商品ID
+                const urlParams = new URLSearchParams(window.location.search);
+                const productId = urlParams.get('id');
+                
+                // 如果有商品ID且存在对应数据，加载信息
+                if (productId && productData[productId]) {
+                    const product = productData[productId];
+                    document.getElementById('productTitle').textContent = product.title;
+                    document.getElementById('productType').textContent = product.type;
+                    document.getElementById('productCate').textContent = product.cate;
+                    document.getElementById('productPrice').textContent = product.price;
+                    document.getElementById('productDesc').textContent = product.desc;
+                    document.getElementById('productImg').src = product.img;
+                    document.getElementById('productImg').alt = product.title;
+                }
+            }
+
+            // 加载商品信息
+            loadProductInfo();
+        });
+    </script>
+</body>
+</html>

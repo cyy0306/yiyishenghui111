@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刺绣种类 - 中国国粹・刺绣</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* 刺绣种类页面特有样式 */
+        .types-section {
+            padding: 120px 0 80px;
+            background-color: #f5f0e6;
+        }
+
+        .types-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .types-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: #D4AF37;
+        }
+
+        /* 刺绣种类卡片 */
+        .embroidery-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .embroidery-card {
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .embroidery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f4ea;
+            border-bottom: 3px solid #D4AF37;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.6s ease;
+            padding: 20px;
+        }
+
+        .embroidery-card:hover .card-image {
+            transform: scale(1.08);
+        }
+
+        .card-header h3 {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: 0;
+            padding: 15px 20px;
+            background: linear-gradient(to top, rgba(140, 28, 19, 0.9), transparent);
+            color: #fff;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .card-subtitle {
+            position: absolute;
+            bottom: 55px;
+            left: 0;
+            right: 0;
+            margin: 0;
+            padding: 5px 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            text-align: center;
+            font-weight: normal;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .card-feature {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #D4AF37;
+            margin-bottom: 20px;
+            display: block;
+            text-align: center;
+        }
+
+        .card-detail {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background-color: #f9f6f0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .card-detail p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .card-detail p:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-btn {
+            background-color: #8C1C13;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 20px auto 0;
+            box-shadow: 0 4px 12px rgba(140, 28, 19, 0.2);
+        }
+
+        .detail-btn:hover {
+            background-color: #6a140d;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(140, 28, 19, 0.3);
+        }
+
+        /* 对比专区 */
+        .comparison-section {
+            padding: 80px 0;
+            background-color: #f9f6f0;
+        }
+
+        .comparison-section h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .comparison-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #D4AF37;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background-color: #8C1C13;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f5f0e6;
+        }
+
+        .comparison-table tr:hover {
+            background-color: #fff8e8;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .embroidery-types {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .types-section h2,
+            .comparison-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .embroidery-types {
+                grid-template-columns: 1fr;
+                padding: 0 20px;
+            }
+
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .type-card {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .types-section {
+                padding: 100px 0 60px;
+            }
+
+            .comparison-section {
+                padding: 60px 0;
+            }
+
+            .type-content h3 {
+                font-size: 1.5rem;
+            }
+
+            .type-feature {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">刺绣文化</a>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="history.html">历史渊源</a>
+                <a href="types.html" class="active">刺绣种类</a>
+                <a href="works.html">经典作品</a>
+                <a href="techniques.html">技艺传承</a>
+                <a href="contact.html">互动联系</a>
+            </nav>
+            <div class="mobile-menu-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 刺绣种类标题 -->
+    <section class="types-section">
+        <div class="container">
+            <h2>中国刺绣种类</h2>
+
+            <!-- 刺绣种类卡片 -->
+            <div class="embroidery-types">
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/苏绣.jpg" alt="苏绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">江苏苏州</p>
+                        <h3 class="card-title">苏绣</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">核心特点：平、齐、细、密、匀、顺、和、光</p>
+                        <div class="card-detail" id="suxiu-detail">
+                            <p>苏绣是中国四大名绣之一，历史悠久，始于春秋时期，盛于明清。以针法精细、色彩淡雅、图案秀丽著称。</p>
+                            <p>苏绣的代表作品有《猫》《百鸟朝凤》等，擅长绣制花鸟、山水、人物等题材。</p>
+                            <p>苏绣的针法多达40余种，其中以平针、套针、滚针、打籽针等最为常用。</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('suxiu-detail')">展开详情</button>
+                    </div>
+                </div>
+
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/湘绣.jpg" alt="湘绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">湖南长沙</p>
+                        <h3 class="card-title">湘绣</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">核心特点：写实、虎类作品尤为著名</p>
+                        <div class="card-detail" id="xiangxiu-detail">
+                            <p>湘绣是湖南省的传统手工艺，始于汉代，发展于明清。以针法严谨、色彩明快、形象生动著称。</p>
+                            <p>湘绣擅长绣制飞禽走兽，特别是虎、狮等猛兽，有"苏猫湘虎"的说法。</p>
+                            <p>湘绣的代表作品有《狮虎》《百鸟朝凤》等。</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('xiangxiu-detail')">展开详情</button>
+                    </div>
+                </div>
+
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/粤绣.jpg" alt="粤绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">广东广州</p>
+                        <h3 class="card-title">粤绣</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">核心特点：色彩浓艳、装饰性强</p>
+                        <div class="card-detail" id="yuexiu-detail">
+                            <p>粤绣是广东地区的传统手工艺，包括广绣和潮绣两大流派。以色彩鲜艳、图案饱满、装饰性强著称。</p>
+                            <p>粤绣擅长绣制花鸟、龙凤等吉祥纹样，针法独特，常用金银线盘金绣。</p>
+                            <p>粤绣的代表作品有《百鸟朝凤》《丹凤朝阳》等。</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('yuexiu-detail')">展开详情</button>
+                    </div>
+                </div>
+
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/蜀绣.jpg" alt="蜀绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">四川成都</p>
+                        <h3 class="card-title">蜀绣</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">核心特点：严谨细腻、色彩鲜丽</p>
+                        <div class="card-detail" id="shuxiu-detail">
+                            <p>蜀绣是四川省的传统手工艺，历史悠久，始于汉代，盛于唐宋。以针法严谨、色彩鲜丽、图案精美著称。</p>
+                            <p>蜀绣擅长绣制花鸟、走兽、山水等题材，尤其是鲤鱼、熊猫等形象栩栩如生。</p>
+                            <p>蜀绣的代表作品有《鲤鱼跳龙门》《熊猫》等。</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('shuxiu-detail')">展开详情</button>
+                    </div>
+                </div>
+
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/京绣.jpg" alt="京绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">北京</p>
+                        <h3 class="card-title">京绣</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">核心特点：宫廷风格、富丽堂皇</p>
+                        <div class="card-detail" id="jingxiu-detail">
+                            <p>京绣又称宫绣，是北京地区的传统手工艺，始于明代，专为宫廷服务。以针法精细、色彩富丽、图案端庄著称。</p>
+                            <p>京绣常用金线、银线等贵重材料，绣制龙、凤等象征皇家的图案。</p>
+                            <p>京绣的代表作品有《龙袍》《凤冠霞帔》等。</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('jingxiu-detail')">展开详情</button>
+                    </div>
+                </div>
+
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/瓯绣.jpg" alt="瓯绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">浙江温州</p>
+                        <h3 class="card-title">瓯绣</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">核心特点：构图巧妙、针法多变</p>
+                        <div class="card-detail" id="ouxiu-detail">
+                            <p>瓯绣是浙江温州地区的传统手工艺，始于唐代，盛于明清。以构图巧妙、针法多变、色彩和谐著称。</p>
+                            <p>瓯绣擅长绣制人物、山水、花鸟等题材，尤其以绣制大幅作品见长。</p>
+                            <p>瓯绣的代表作品有《清明上河图》《百鸟朝凤》等。</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('ouxiu-detail')">展开详情</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 对比专区 -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2>刺绣种类对比</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>刺绣种类</th>
+                        <th>主要针法</th>
+                        <th>色彩特点</th>
+                        <th>典型题材</th>
+                        <th>代表作品</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>苏绣</td>
+                        <td>乱针绣、平针绣、滚针绣等</td>
+                        <td>色彩雅致，色调和谐</td>
+                        <td>花鸟、山水、人物、猫</td>
+                        <td>《猫》、《金鱼》</td>
+                    </tr>
+                    <tr>
+                        <td>湘绣</td>
+                        <td>毛针、齐针、掺针等</td>
+                        <td>色彩鲜明，对比强烈</td>
+                        <td>狮、虎、花鸟</td>
+                        <td>《百鸟朝凤》、《虎啸山林》</td>
+                    </tr>
+                    <tr>
+                        <td>粤绣</td>
+                        <td>金银线绣、绒线绣等</td>
+                        <td>色彩浓艳，金碧辉煌</td>
+                        <td>龙凤、花鸟、人物</td>
+                        <td>《百鸟朝凤》、《丹凤朝阳》</td>
+                    </tr>
+                    <tr>
+                        <td>蜀绣</td>
+                        <td>晕针、铺针、滚针等</td>
+                        <td>色彩明快，对比强烈</td>
+                        <td>熊猫、芙蓉鲤鱼、花鸟</td>
+                        <td>《熊猫》、《芙蓉鲤鱼》</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 底部区域 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>中国刺绣文化网</h3>
+                    <p>传承千年工艺，弘扬中华文化</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">首页</a>
+                    <a href="history.html">历史渊源</a>
+                    <a href="types.html">刺绣种类</a>
+                    <a href="works.html">经典作品</a>
+                    <a href="techniques.html">技艺传承</a>
+                    <a href="contact.html">互动联系</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 中国刺绣文化网 版权所有</p>
+                    <p>备案号：京ICP备12345678号</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // 刺绣种类卡片展开/收起功能
+        document.addEventListener('DOMContentLoaded', function () {
+            const embroideryCards = document.querySelectorAll('.embroidery-card');
+
+            embroideryCards.forEach(card => {
+                const detailBtn = card.querySelector('.detail-btn');
+
+                detailBtn.addEventListener('click', function () {
+                    const detailSection = card.querySelector('.card-detail');
+                    if (detailSection.style.display === 'block') {
+                        detailSection.style.display = 'none';
+                        detailBtn.textContent = '展开详情';
+                    } else {
+                        detailSection.style.display = 'block';
+                        detailBtn.textContent = '收起详情';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

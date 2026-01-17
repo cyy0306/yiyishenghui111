@@ -1,0 +1,375 @@
+  /* 经典作品页面特有样式 */
+        .works-section {
+            padding: 120px 0 80px;
+            background-color: #f5f0e6;
+        }
+
+        .works-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .works-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: #D4AF37;
+        }
+
+        /* 筛选按钮 */
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: #f5f0e6;
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: #D4AF37;
+            color: #fff;
+        }
+
+        .filter-btn.active {
+            background-color: #8C1C13;
+            color: #fff;
+        }
+
+        /* 作品画廊 */
+        .works-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .work-item {
+            background-color: #f5f0e6;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .work-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .work-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background-color: #f0e8d8;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.5s ease;
+        }
+
+        .work-item:hover .work-image {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .work-content {
+            padding: 20px;
+        }
+
+        .work-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #8C1C13;
+        }
+
+        .work-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .work-type {
+            background-color: #D4AF37;
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        .work-year {
+            font-style: italic;
+        }
+
+        .work-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 创新商品推荐 */
+        .featured-works {
+            padding: 80px 0;
+            background-color: #f9f6f0;
+        }
+
+        .featured-works h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .featured-works h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #D4AF37;
+        }
+
+        .featured-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .featured-item {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            width: calc(33.333% - 27px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .featured-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background-color: #f0e8d8;
+            display: block;
+            margin: 0 auto;
+          
+            transition: all 0.5s ease;
+        }
+
+        .featured-content {
+            padding: 25px;
+        }
+
+        .featured-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #8C1C13;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .featured-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* 大图模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow: auto;
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 10% auto;
+            max-width: 80%;
+            max-height: 80vh;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 5px;
+            display: block;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+        }
+
+        .modal-details {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .modal-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #8C1C13;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #D4AF37;
+        }
+
+        .modal-prev,
+        .modal-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-prev {
+            left: -80px;
+        }
+
+        .modal-next {
+            right: -80px;
+        }
+
+        .modal-prev:hover,
+        .modal-next:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .works-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .featured-item {
+                width: calc(50% - 20px);
+            }
+
+            .modal-prev,
+            .modal-next {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .modal-prev {
+                left: -10px;
+            }
+
+            .modal-next {
+                right: -10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .works-section h2,
+            .featured-works h2 {
+                font-size: 1.8rem;
+            }
+
+            .works-gallery {
+                grid-template-columns: 1fr;
+                padding: 0 20px;
+            }
+
+            .featured-item {
+                width: 100%;
+                max-width: 500px;
+            }
+
+            .modal-content {
+                max-width: 95%;
+                margin: 20% auto;
+            }
+
+            .close-modal {
+                top: -5px;
+                right: 15px;
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .works-section {
+                padding: 100px 0 60px;
+            }
+
+            .featured-works {
+                padding: 60px 0;
+            }
+
+            .filter-buttons {
+                gap: 10px;
+            }
+
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+
+            .work-content h3,
+            .featured-content h3 {
+                font-size: 1.3rem;
+            }
+        }
